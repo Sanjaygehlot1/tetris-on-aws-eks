@@ -1,0 +1,6 @@
+node_modules
+*.sh
+*.yaml
+*.yml
+*.jpg
+*.json

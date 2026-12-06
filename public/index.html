@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tetris | Block Arena</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                BLOCK<span>ARENA</span>
+            </div>
+
+            <div class="header-label">
+                CLASSIC TETRIS
+            </div>
+        </header>
+
+        <!-- Game Layout -->
+        <section class="game-layout">
+
+            <!-- Left Panel -->
+            <aside class="side-panel">
+
+                <div class="info-card">
+                    <p class="label">SCORE</p>
+                    <h2 id="score">0</h2>
+                </div>
+
+                <div class="info-card">
+                    <p class="label">LEVEL</p>
+                    <h2 id="level">1</h2>
+                </div>
+
+                <div class="info-card">
+                    <p class="label">LINES</p>
+                    <h2 id="lines">0</h2>
+                </div>
+
+                <div class="info-card">
+                    <p class="label">HIGH SCORE</p>
+                    <h2 id="highScore">0</h2>
+                </div>
+
+            </aside>
+
+            <!-- Main Board -->
+            <div class="board-wrapper">
+
+                <div class="board-header">
+                    <span>GAME BOARD</span>
+                    <span id="gameStatus">READY</span>
+                </div>
+
+                <div class="board-container">
+
+                    <canvas
+                        id="gameBoard"
+                        width="300"
+                        height="600">
+                    </canvas>
+
+                    <div id="overlay" class="overlay">
+                        <h2 id="overlayTitle">TETRIS</h2>
+
+                        <p id="overlayMessage">
+                            Ready to play?
+                        </p>
+
+                        <button id="overlayButton">
+                            START GAME
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Panel -->
+            <aside class="side-panel right-panel">
+
+                <div class="info-card next-card">
+                    <p class="label">NEXT PIECE</p>
+
+                    <canvas
+                        id="nextBoard"
+                        width="120"
+                        height="120">
+                    </canvas>
+                </div>
+
+                <div class="info-card controls-card">
+                    <p class="label">CONTROLS</p>
+
+                    <div class="control-item">
+                        <span>← →</span>
+                        <small>Move</small>
+                    </div>
+
+                    <div class="control-item">
+                        <span>↑</span>
+                        <small>Rotate</small>
+                    </div>
+
+                    <div class="control-item">
+                        <span>↓</span>
+                        <small>Soft drop</small>
+                    </div>
+
+                    <div class="control-item">
+                        <span>SPACE</span>
+                        <small>Hard drop</small>
+                    </div>
+
+                    <div class="control-item">
+                        <span>P</span>
+                        <small>Pause</small>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- Game Actions -->
+        <section class="actions">
+
+            <button id="startButton" class="primary-button">
+                START GAME
+            </button>
+
+            <button id="pauseButton" class="secondary-button">
+                PAUSE
+            </button>
+
+            <button id="restartButton" class="secondary-button">
+                RESTART
+            </button>
+
+        </section>
+
+        <!-- Mobile Controls -->
+        <section class="mobile-controls">
+
+            <button data-action="left">←</button>
+            <button data-action="rotate">↻</button>
+            <button data-action="down">↓</button>
+            <button data-action="right">→</button>
+            <button data-action="drop">DROP</button>
+
+        </section>
+
+        <footer>
+            BLOCK ARENA · BUILT TO STACK
+        </footer>
+
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>

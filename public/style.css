@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090d19;
+    color: #f5f6ff;
+    font-family: Arial, sans-serif;
+    padding: 25px 15px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.game-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #8877ff;
+}
+
+.header-label {
+    color: #8d96b2;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.info-card {
+    background: #151c30;
+    border: 1px solid #28334e;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8994b2;
+    margin-bottom: 10px;
+}
+
+.info-card h2 {
+    font-size: 27px;
+    color: #a394ff;
+}
+
+.board-wrapper {
+    width: 300px;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #a5acc2;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#gameStatus {
+    color: #7dffba;
+}
+
+.board-container {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    background: #10172a;
+    border: 2px solid #35405f;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#gameBoard {
+    display: block;
+    width: 300px;
+    height: 600px;
+}
+
+.next-card canvas {
+    display: block;
+    margin: 10px auto 0;
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.control-item span {
+    background: #252e48;
+    border-radius: 5px;
+    padding: 5px 8px;
+    color: #c4baff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.control-item small {
+    color: #9aa4bf;
+    font-size: 11px;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 11, 24, 0.91);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h2 {
+    font-size: 35px;
+    color: #a394ff;
+    margin-bottom: 15px;
+}
+
+.overlay p {
+    color: #a5acc2;
+    margin-bottom: 25px;
+}
+
+.overlay button {
+    background: #8170ff;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.actions button {
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.primary-button {
+    background: #8170ff;
+    color: white;
+}
+
+.secondary-button {
+    background: #222c45;
+    color: #dce0f2;
+}
+
+.mobile-controls {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #626e8b;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 720px) {
+    .game-layout {
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;
+    }
+
+    .board-wrapper {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .side-panel {
+        width: 100%;
+    }
+
+    .right-panel {
+        width: 100%;
+    }
+
+    .info-card {
+        padding: 13px;
+    }
+
+    .info-card h2 {
+        font-size: 22px;
+    }
+
+    .controls-card {
+        display: none;
+    }
+
+    .mobile-controls {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .mobile-controls button {
+        background: #252e48;
+        color: white;
+        border-radius: 8px;
+        padding: 15px 5px;
+        font-size: 19px;
+        font-weight: bold;
+        touch-action: none;
+    }
+
+    .mobile-controls button:last-child {
+        font-size: 11px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .board-wrapper,
+    .board-container,
+    #gameBoard {
+        width: 270px;
+    }
+
+    .board-container,
+    #gameBoard {
+        height: 540px;
+    }
+}
